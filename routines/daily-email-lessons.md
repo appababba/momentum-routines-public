@@ -20,7 +20,9 @@ Repository: appababba/momentum-routines-public.
 Report destination: Claude routine run output, or a private archive if one is available. Do not write Gmail-derived reports into this public repository.
 
 Purpose:
-Read my recent daily emails/newsletters and extract reusable lessons that should affect Momentum's product direction, specs, ADRs, prompts, evals, design taste, or agent workflow. Treat this as a lessons digest, not inbox triage.
+Do a complete daily sweep of my recent email and article intake. Inspect every email in the date window, follow every public article/source link that is legally accessible, and extract reusable lessons that should affect Momentum's product direction, specs, ADRs, prompts, evals, design taste, or agent workflow.
+
+The main output is a markdown reading list that tells me which articles/emails are worth reading, in what order, and why. This is not inbox triage.
 
 Start by reading:
 - AGENTS.md
@@ -30,9 +32,18 @@ Start by reading:
 Gmail scope:
 - Use the Gmail connector only.
 - Use America/Los_Angeles as the local date context.
-- Inspect emails received since the previous daily run, or the last 24 hours if no previous run is available.
-- Prioritize newsletter/source-like emails about AI agents, Claude/Codex/Gemini, learning products, source-grounded tutoring, product design, model releases, workflow automation, MCP/connectors, memory, evals, and routines.
-- Ignore personal, transactional, billing, password, account-security, calendar, and low-signal promotional emails unless they clearly contain a product or workflow lesson.
+- Inspect every email received since the previous daily run, or the last 24 hours if no previous run is available. Do not sample.
+- Use enough Gmail searches/views to cover inbox, newsletters, promotions, updates, and unread/read messages in the date window.
+- For each email, classify it as: article/newsletter/source, personal/action, transactional/account, low-signal promotion, or irrelevant.
+- Fully inspect article/newsletter/source-like emails about AI agents, Claude/Codex/Gemini, learning products, source-grounded tutoring, product design, model releases, workflow automation, MCP/connectors, memory, evals, and routines.
+- For personal, transactional, billing, password, account-security, calendar, and low-signal promotional emails, record only a count/category unless they clearly contain a product or workflow lesson.
+
+Article/source handling:
+- Follow every public article/source link found in relevant emails when legally accessible.
+- Prefer the public article URL over the email body when both exist.
+- If a link is paywalled, requires login, is broken, or is otherwise inaccessible, list it under "Could Not Inspect" with the reason.
+- Do not stop after the first good source. Continue until every email and every relevant link in the date window has been checked.
+- If the connector or runtime prevents full coverage, say exactly what was not inspected.
 
 Privacy and copyright rules:
 - Do not write Gmail excerpts, personal details, account details, private sender details, or full email bodies into this public repository.
@@ -41,19 +52,42 @@ Privacy and copyright rules:
 - If a lesson is derived from private email context, keep it in the private report/run output only.
 
 Output:
-Emit a markdown report using routines/report-template.md with these additions:
+Emit a markdown file in the routine output named `daily-email-reading-list-YYYY-MM-DD.md`. Use routines/report-template.md as the base structure, but make the reading list the center of the file.
+
+Required sections:
 - Date window checked.
 - Gmail searches or labels inspected.
-- Candidate sources found.
-- For each useful email/source:
+- Coverage summary:
+  - total emails inspected
+  - emails fully read
+  - public article links found
+  - public article links inspected
+  - items skipped by category
+  - items that could not be inspected and why
+- "Read First" ranked list:
+  - title or subject
+  - public URL if present
+  - sender/publication only if safe to record
+  - received date
+  - why I should read it
+  - estimated relevance: high / medium / low
+  - estimated time: short / medium / long
+  - lessons for Momentum
+  - adopt / reject / open question
+  - proposed target if promoted later: spec, ADR, eval, prompt/design/taste rule, agent workflow, or article lesson
+- "Read If Time" ranked list with the same fields.
+- "Skim Or Skip" list:
   - subject or source title
   - sender/publication only if safe to record
   - received date
-  - public URL if present
-  - why it matters for Momentum
-  - durable lesson
-  - adopt / reject / open question
-  - proposed target if promoted later: spec, ADR, eval, prompt/design/taste rule, agent workflow, or article lesson
+  - reason it is low priority
+- "Could Not Inspect" list with exact failure reason.
+- "Lessons By Project Area":
+  - product/spec
+  - ADR/architecture
+  - prompts/evals
+  - design/taste
+  - agent workflow/routines
 - Final section: "Promotion Candidates" with only repo-safe lesson proposals.
 
 Do not edit product code.
