@@ -20,7 +20,7 @@ Repository: appababba/momentum-routines-public.
 Report destination: Claude routine run output, or a private archive if one is available. Do not write Gmail-derived reports into this public repository.
 
 Purpose:
-Do a complete daily sweep of my recent email and article intake. Inspect every email in the date window, follow every public article/source link that is legally accessible, and extract reusable lessons that should affect Momentum's product direction, specs, ADRs, prompts, evals, design taste, or agent workflow.
+Do a complete daily sweep of my recent email and article intake. Inspect every email in the date window, follow every article/source link found, and extract reusable lessons that should affect Momentum's product direction, specs, ADRs, prompts, evals, design taste, or agent workflow.
 
 The main output is a markdown reading list that tells me which articles/emails are worth reading, in what order, and why. This is not inbox triage.
 
@@ -39,7 +39,7 @@ Gmail scope:
 - For personal, transactional, billing, password, account-security, calendar, and low-signal promotional emails, record only a count/category unless they clearly contain a product or workflow lesson.
 
 Article/source handling:
-- Follow every public article/source link found in relevant emails when legally accessible.
+- Follow every article/source link found in relevant emails.
 - Prefer the public article URL over the email body when both exist.
 - If a link is paywalled, requires login, is broken, or is otherwise inaccessible, list it under "Could Not Inspect" with the reason.
 - Do not stop after the first good source. Continue until every email and every relevant link in the date window has been checked.
